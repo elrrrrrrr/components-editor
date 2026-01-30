@@ -10,9 +10,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@master
-      - run: yarn
-      - run: yarn run lint
-      # - run: yarn run tsc
+      - run: ut run
+      - run: ut run run lint
+      # - run: ut run run tsc
       - name: Build and Deploy
         uses: JamesIves/github-pages-deploy-action@master
         env:
@@ -23,4 +23,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.ACTION_TOKEN }}
           BRANCH: gh-pages
           FOLDER: 'dist/'
-          BUILD_SCRIPT: yarn && npm uninstall husky && npm run site_build && git checkout . && git clean -df
+          BUILD_SCRIPT: ut run && npm uninstall husky && ut run site_build && git checkout . && git clean -df
